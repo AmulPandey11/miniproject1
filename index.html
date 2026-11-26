@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traveler Guide – Travel India</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ AUTH ============ -->
+<div id="auth">
+ <div class="box">
+  <div class="logo">✈ Traveler Guide</div>
+  <p style="color:var(--mut);margin:6px 0 0;font-size:.95rem">Login with your email. We email you a code or login link, no password needed.</p>
+
+  <form id="fEmail">
+    <label>Email</label><input id="lEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+    <div class="err" id="lErr"></div>
+    <button class="btn" type="submit" id="sendBtn">Send code</button>
+  </form>
+
+  <form id="fOtp" class="hide">
+    <h3 style="margin:10px 0 4px">Check your email</h3>
+    <p style="color:var(--mut);margin:0;font-size:.95rem">We sent an email to <b id="otpTo"></b>. Enter the 6-digit code from it, or just click the login link in the email.</p>
+    <div class="otp" id="otpBox"></div>
+    <div class="err" id="oErr"></div>
+    <button class="btn" type="submit">Verify &amp; login</button>
+    <p style="text-align:center;font-size:.9rem;color:var(--mut)"><span id="timer"></span> <button type="button" class="link hide" id="resend">Resend</button> · <button type="button" class="link" id="change">Change email</button></p>
+  </form>
+ </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hide">
+ <header>
+  <div class="logo">✈ Traveler Guide</div>
+  <nav><a href="#home">Home</a><a href="#destinations">Destinations</a><a href="#itinerary">Itinerary</a><a href="#hotels">Hotels</a><a href="#route">Route map</a><a href="#about">About</a></nav>
+  <div class="user">👤 <span id="uName"></span> <button class="btn sm" id="logout">Logout</button></div>
+ </header>
+
+ <div class="hero" id="home">
+  <h1>Explore India, your way</h1>
+  <p>Plan routes, find the best hotel prices and travel with confidence.</p>
+  <div class="search">
+   <div><label>Going to</label><select id="hDest"></select></div>
+   <div><label>Check-in</label><input type="date" id="hIn"></div>
+   <div><label>Guests</label><select id="hG"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+   <button class="btn" id="hGo">Find hotels</button>
+   <button class="btn" id="hPlan" style="background:var(--acc)">Plan my trip</button>
+  </div>
+ </div>
+
+ <section id="destinations">
+  <h2>Popular destinations</h2><p class="sub">Handpicked places for every kind of traveller.</p>
+  <div class="grid" id="destGrid"></div>
+ </section>
+
+
+ <section id="itinerary">
+  <h2>Trip itinerary planner</h2><p class="sub">Choose a place and number of days. Get a step-by-step plan: where to go first, then next, with food, famous spots, hidden gems, photo spots and hotels.</p>
+  <div class="bar"><select id="iDest"></select><select id="iDays"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option></select><button class="btn sm" id="iGo">Get itinerary</button></div>
+  <div id="itOut"></div>
+ </section>
+
+ <section id="hotels">
+  <h2>Best price hotels</h2><p class="sub">Lowest rates first. Filter by city or sort your way.</p>
+  <div class="bar">
+   <select id="fCity"></select>
+   <select id="fSort"><option value="p">Price: low to high</option><option value="ph">Price: high to low</option><option value="r">Top rated</option></select>
+   <select id="fMax"><option value="99999">Any budget</option><option value="2500">Under ₹2,500</option><option value="4500">Under ₹4,500</option><option value="7000">Under ₹7,000</option></select>
+  </div>
+  <div class="grid" id="hotelGrid"></div>
+ </section>
+
+ <section id="route">
+  <h2>Route planner</h2><p class="sub">Pick two cities to see the route, distance, travel time and cost estimate.</p>
+  <div class="bar"><select id="rFrom"></select><span style="align-self:center">→</span><select id="rTo"></select><select id="rMode"><option value="car">🚗 Car</option><option value="train">🚆 Train</option><option value="flight">✈ Flight</option></select></div>
+  <div class="map">
+   <div class="mapbox"><div id="map"></div></div>
+   <div class="card info"><h3 id="rTitle">Select a route</h3>
+    <dl><dt>Distance (approx.)</dt><dd id="rDist">–</dd><dt>Travel time</dt><dd id="rTime">–</dd><dt>Estimated cost</dt><dd id="rCost">–</dd></dl>
+    <p style="font-size:.8rem;color:var(--mut)">Car routes come from OpenStreetMap (OSRM). Train and flight values are estimates.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Traveller essentials</h2><p class="sub">Quick tools for a smooth trip.</p>
+  <div class="about">
+   <div class="card in"><h3>🎒 Packing checklist</h3><ul class="ck" id="ck"></ul></div>
+   <div class="card in"><h3>☎ Emergency numbers</h3><ul class="ck"><li>Police: <b>112</b></li><li>Ambulance: <b>108</b></li><li>Tourist helpline: <b>1363</b></li><li>Women helpline: <b>1091</b></li><li>Railway enquiry: <b>139</b></li></ul></div>
+   <div class="card in"><h3>💡 Travel tips</h3><ul class="ck"><li>Book trains 60 days ahead</li><li>Carry a photo ID always</li><li>Keep digital copies of tickets</li><li>Check weather before you go</li></ul></div>
+  </div>
+ </section>
+
+ <section id="about">
+  <h2>About Traveler Guide</h2>
+  <p class="sub" style="max-width:700px">We help travellers plan trips without stress: compare hotel prices, check routes and discover places worth visiting, all in one place.</p>
+  <div class="about">
+   <div class="card in"><div class="stat">50K+</div>Happy travellers</div>
+   <div class="card in"><div class="stat">1,200+</div>Verified hotels</div>
+   <div class="card in"><div class="stat">150+</div>Destinations</div>
+   <div class="card in"><div class="stat">24/7</div>Customer support</div>
+  </div>
+ </section>
+ <footer>© 2026 Traveler Guide · Contact: support@travelerguide.example</footer>
+</div>
+<div id="toast" class="hide"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+<script src="itinerary.js"></script>
+</body>
+</html>
